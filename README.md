@@ -100,6 +100,6 @@ Any field that is not in the schema is rejected (`extra="forbid"`).
 
 ## Notes
 
-- An AI assistant helped write the code and this README. One thing that was checked and corrected: `src/train.py` calls `load_wine(as_frame=True)`, which needs pandas, and pandas is not in the brief's package list. In a fresh environment the training script would fail, so `pandas` is pinned in `requirements.txt`. `pydantic` is pinned too, because `app/schemas.py` imports it directly.
+- An AI assistant was used during development. One thing that was checked and corrected: `src/train.py` calls `load_wine(as_frame=True)`, which needs pandas, and pandas is not in the brief's package list. In a fresh environment the training script would fail, so `pandas` is pinned in `requirements.txt`. `pydantic` is pinned too, because `app/schemas.py` imports it directly.
 - Starlette 1.10 warns that its `TestClient` should use `httpx2` instead of `httpx`. The assignment asks for `httpx`, so `pytest.ini` ignores that one warning by its exact message.
 - The data is scikit-learn's built-in wine dataset, so no personal data is involved.
