@@ -50,10 +50,12 @@ Docker Desktop must be running.
 
 ```
 docker build -t wine-api:0.1 .
-docker run -d --name wine-api -p 8000:8000 wine-api:0.1
+docker run -d --name wine-api -p 8080:8000 wine-api:0.1
 ```
 
-Open http://localhost:8000/docs and send a request to `POST /predict`. To check the port mapping and the user inside the container:
+Inside the container, uvicorn listens on port 8000 (`EXPOSE 8000`). On my machine port 8000 is already taken by another service, so the container's port 8000 is published on host port 8080, as the brief's troubleshooting section suggests. Where port 8000 is free, `-p 8000:8000` serves the same API at http://localhost:8000/docs.
+
+Open http://localhost:8080/docs and send a request to `POST /predict`. To check the port mapping and the user inside the container:
 
 ```
 docker ps --filter name=wine-api
