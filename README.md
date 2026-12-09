@@ -56,7 +56,7 @@ docker run -d --name wine-api -p 8000:8000 wine-api:0.1
 Open http://localhost:8000/docs and send a request to `POST /predict`. To check the port mapping and the user inside the container:
 
 ```
-docker ps
+docker ps --filter name=wine-api
 docker run --rm wine-api:0.1 whoami
 ```
 
