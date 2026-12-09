@@ -17,18 +17,16 @@ wine-api/
 └── .dockerignore
 ```
 
-## Setup (Windows, PowerShell)
+## Setup (Windows, Command Prompt)
 
 Python 3.13 is used, the same minor version as the `python:3.13-slim` image in the Dockerfile.
 
 ```
 cd wine-api
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\Scripts\activate
 python -m pip install -r requirements.txt
 ```
-
-If PowerShell blocks the activation script, open Command Prompt and run `.venv\Scripts\activate` instead.
 
 ## Train
 
@@ -45,14 +43,6 @@ python -m pytest -v
 ```
 
 11 tests run: the health check, one valid prediction, seven invalid values over all four fields (including a word instead of a number), an extra field and a missing field. Every rejected request must return 422 with `loc` pointing to the field at fault, and the tests also check that the model is never called for it.
-
-## Run locally
-
-```
-uvicorn app.main:app --reload
-```
-
-Then open http://127.0.0.1:8000/docs.
 
 ## Build and run with Docker
 
